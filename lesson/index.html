@@ -515,6 +515,82 @@ section>.wrap>.lede{margin-left:auto;margin-right:auto}
 .fixbox .badline b{color:var(--die)}
 .fixbox .okline b{color:var(--das)}
 .fixbox .ru{font-size:14px}
+/* ===== upgrade: rhythm, surfaces, press feedback, Dias photos ===== */
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);--sw:cubic-bezier(.2,0,0,1)}
+@media(min-width:900px){section{padding:128px 0}.sp{height:40px}}
+h2{margin-bottom:20px}
+section>.wrap>h2.mega+.lede{margin-bottom:12px}
+/* alternating bands for section rhythm */
+#what,#order,#mistakes,#sum{background:#101010;border-top:1px solid #181818;border-bottom:1px solid #181818}
+#what .comp,#order .oscene,#mistakes .card,#sum .card,#sum .tr{background:#151515}
+/* one easing for every surface */
+.card,.st,.mb,.feat,.hc,.tcard,.bw,.ev,.srow,.stat,.cnt,.tile,.wbtn,.seg,.xq,.lane,.chip,.opt,.btn,.sim,.stop,.pr,.faq details,.tr,.trb,.menu-b,.play,.tgi{transition-timing-function:var(--eo)!important}
+.card,.st,.mb,.feat,.hc,.tcard,.bw,.ev,.srow,.wbtn,.dph{transition-duration:.35s}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.st:hover,.feat:hover,.ev:hover,.srow:hover,.bw:hover,.hc:hover,.tcard:hover{translate:0 -4px;border-color:#3b3b3b}
+  .card[style*="translate:none"]:hover{translate:0 -4px!important}
+}
+.xq{transition:border-color .25s var(--eo),background .25s var(--eo)}
+.xq:hover{border-color:var(--line2)}
+.xq.ok:hover{border-color:#3c7350}.xq.bad:hover{border-color:#73404c}
+.lane,.oscene,.comp{transition:border-color .3s var(--eo)}
+.lane:hover,.oscene:hover,.comp:hover{border-color:#333}
+.ul li .ibox,.aR li .ibox,.st .hd .ibox,.feat .ibox,.srow .ibox{transition:background .25s var(--eo),color .25s var(--eo),rotate .35s var(--eo)}
+.ul li:hover .ibox,.aR li:hover .ibox,.st:hover .hd .ibox,.feat:hover .ibox,.srow:hover .ibox{background:var(--peach);color:#1b1208}
+.ul li:hover .ibox,.aR li:hover .ibox{rotate:-6deg}
+/* press feedback */
+.chip:active,.opt:active:not(:disabled),.wbtn:active,.trb:active,.menu-b:active,.play:active,.tgt:active .tgi{scale:.96;transition-duration:.12s}
+.stp:active .sim{scale:.96}
+.btn:active{scale:.98}
+.opt.okk{animation:okpop .42s var(--eo)}
+.opt.badd{animation:nope .42s var(--eo)}
+@keyframes okpop{0%{scale:.94}55%{scale:1.04}100%{scale:1}}
+@keyframes nope{0%,100%{translate:0 0}20%{translate:-5px 0}45%{translate:4px 0}70%{translate:-2px 0}}
+/* speaker button: icon cross-fades into an equalizer while audio plays */
+.say{position:relative;transition:background .2s var(--eo),color .2s var(--eo),scale .16s var(--eo)}
+.say:active{scale:.9}
+.say.on{scale:1.08}
+.say .ic{transition:opacity .3s var(--sw),scale .3s var(--sw),filter .3s var(--sw)}
+.say .eq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.5px;opacity:0;scale:.25;filter:blur(4px);pointer-events:none;transition:opacity .3s var(--sw),scale .3s var(--sw),filter .3s var(--sw)}
+.say .eq b{display:block;width:3px;height:15px;border-radius:2px;background:currentColor;transform:scaleY(.4);animation:eqb .8s ease-in-out infinite;animation-play-state:paused}
+.say .eq b:nth-child(2){animation-delay:-.27s;height:17px}.say .eq b:nth-child(3){animation-delay:-.54s}
+@keyframes eqb{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.say.on .ic{opacity:0;scale:.25;filter:blur(4px)}
+.say.on .eq{opacity:1;scale:1;filter:blur(0)}
+.say.on .eq b{animation-play-state:running}
+.say::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--peach);opacity:0;pointer-events:none}
+.say.on::after{animation:sayring 1.3s var(--eo) infinite}
+@keyframes sayring{0%{opacity:.7;scale:1}100%{opacity:0;scale:1.65}}
+/* hero pair: the highlight hops between the twins */
+#h1 .hR [lang=en]{transition:color .6s var(--eo)}
+#h1 .hR.flip .pc{color:#f1f1f1}
+#h1 .hR.flip [lang=en]:not(.pc){color:var(--peach)}
+/* Dias photos: real photo, own 3:4 frame, nothing cut out */
+.dph{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#151515;border:1px solid var(--line);aspect-ratio:3/4;transition:translate .35s var(--eo),border-color .35s var(--eo)}
+.dph img{width:100%;height:100%;object-fit:cover;display:block}
+.dph:hover{border-color:#3b3b3b}
+.dph-story{width:min(100%,300px);justify-self:center}
+@media(min-width:640px){
+  .story{grid-template-columns:1fr 1fr}
+  .dph-story{width:100%;grid-row:span 2;align-self:start}
+  .story .st:last-child{grid-column:1/-1}
+}
+@media(min-width:1000px){
+  .story{grid-template-columns:.82fr 1fr 1fr 1fr;align-items:start}
+  .dph-story{grid-row:auto}
+  .story .st:last-child{grid-column:auto}
+}
+/* author block photo */
+.aM .dph-main{width:100%;border-radius:30px}
+.aM .badge{right:-8px;bottom:-26px;width:132px;height:132px}
+.aM .badge span{font-size:11px;padding:0 22px}
+.aM .badge b{font-size:36px}
+@media(min-width:1000px){.aM .badge{right:-34px;bottom:-30px;width:150px;height:150px}.aM .badge b{font-size:40px}}
+.author{row-gap:44px}
+/* ask block photo */
+.dph-ask{width:150px;border-radius:22px}
+@media(min-width:900px){.wrap .ask2{grid-template-columns:220px 1.1fr .9fr}.dph-ask{width:100%}}
+@media(prefers-reduced-motion:reduce){.dph,.say .ic,.say .eq{transition:none}.say::after{display:none}}
 /* reveal fallback */
 .rv{transition:translate .7s cubic-bezier(.2,.8,.2,1)}
 html:not(.gs) .rv:not(.in){translate:0 26px}
@@ -526,6 +602,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 </style>
 
 
+<script src="../media/voice/voice.js?v=qhjwp4"></script>
 </head>
 <body>
 
@@ -639,7 +716,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     </div>
   </div>
 </section>
-<div class="bandwrap" aria-hidden="true"><div class="band"><div class="trk"><span>your</span><img src="../media/em-scream.webp" alt="" width="44" height="44" loading="lazy"><span>you're</span><img src="../media/em-check.webp" alt="" width="44" height="44" loading="lazy"><span>there</span><img src="../media/em-eyes.webp" alt="" width="44" height="44" loading="lazy"><span>their</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44" loading="lazy"><span>they're</span><img src="../media/em-rocket.webp" alt="" width="44" height="44" loading="lazy"><span>its</span><img src="../media/em-thinking.webp" alt="" width="44" height="44" loading="lazy"><span>it's</span><img src="../media/em-point.webp" alt="" width="44" height="44" loading="lazy"><span>two</span><img src="../media/em-star.webp" alt="" width="44" height="44" loading="lazy"><span>your</span><img src="../media/em-scream.webp" alt="" width="44" height="44" loading="lazy"><span>you're</span><img src="../media/em-check.webp" alt="" width="44" height="44" loading="lazy"><span>there</span><img src="../media/em-eyes.webp" alt="" width="44" height="44" loading="lazy"><span>their</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44" loading="lazy"><span>they're</span><img src="../media/em-rocket.webp" alt="" width="44" height="44" loading="lazy"><span>its</span><img src="../media/em-thinking.webp" alt="" width="44" height="44" loading="lazy"><span>it's</span><img src="../media/em-point.webp" alt="" width="44" height="44" loading="lazy"><span>two</span><img src="../media/em-star.webp" alt="" width="44" height="44" loading="lazy"></div></div></div>
+<div class="bandwrap" aria-hidden="true"><div class="band"><div class="trk"><span>your</span><img src="../media/em-scream.webp" alt="" width="44" height="44"><span>you're</span><img src="../media/em-check.webp" alt="" width="44" height="44"><span>there</span><img src="../media/em-eyes.webp" alt="" width="44" height="44"><span>their</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44"><span>they're</span><img src="../media/em-rocket.webp" alt="" width="44" height="44"><span>its</span><img src="../media/em-thinking.webp" alt="" width="44" height="44"><span>it's</span><img src="../media/em-point.webp" alt="" width="44" height="44"><span>two</span><img src="../media/em-star.webp" alt="" width="44" height="44"><span>your</span><img src="../media/em-scream.webp" alt="" width="44" height="44"><span>you're</span><img src="../media/em-check.webp" alt="" width="44" height="44"><span>there</span><img src="../media/em-eyes.webp" alt="" width="44" height="44"><span>their</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44"><span>they're</span><img src="../media/em-rocket.webp" alt="" width="44" height="44"><span>its</span><img src="../media/em-thinking.webp" alt="" width="44" height="44"><span>it's</span><img src="../media/em-point.webp" alt="" width="44" height="44"><span>two</span><img src="../media/em-star.webp" alt="" width="44" height="44"></div></div></div>
 
 <!-- STORY -->
 <section id="story" data-name="История">
@@ -648,6 +725,8 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     <p class="lede">Говорил нормально. Писал с ошибкой, которую слышно только глазами. Сейчас расскажу.</p>
     <div class="sp"></div>
     <div class="story">
+      
+      <figure class="dph dph-story"><img src="../media/dias-IMG_2405.webp" alt="Диас, автор гайда" width="1200" height="1600" loading="lazy"></figure>
       <article class="st rv"><img class="stem" src="../media/em-sweat.webp" alt="" width="58" height="58" loading="lazy"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-mail"/></svg></span>Письмо</div>
         <p>Пишу письмо по поводу стажировки. Последняя строчка: <span class="de" lang="en">Your welcome to contact me.</span></p>
         <p>Отправил. Довольный.</p></article>
@@ -842,7 +921,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     <div class="tbl" id="tbl"></div>
   </div>
 </section>
-<div class="bandwrap" aria-hidden="true"><div class="band dark"><div class="trk"><span>affect</span><img src="../media/em-sunglasses.webp" alt="" width="44" height="44" loading="lazy"><span>effect</span><img src="../media/em-zap.webp" alt="" width="44" height="44" loading="lazy"><span>advice</span><img src="../media/em-tipping.webp" alt="" width="44" height="44" loading="lazy"><span>advise</span><img src="../media/em-fire.webp" alt="" width="44" height="44" loading="lazy"><span>than</span><img src="../media/em-heart.webp" alt="" width="44" height="44" loading="lazy"><span>then</span><img src="../media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"><span>accept</span><img src="../media/em-partyface.webp" alt="" width="44" height="44" loading="lazy"><span>except</span><img src="../media/em-speech.webp" alt="" width="44" height="44" loading="lazy"><span>affect</span><img src="../media/em-sunglasses.webp" alt="" width="44" height="44" loading="lazy"><span>effect</span><img src="../media/em-zap.webp" alt="" width="44" height="44" loading="lazy"><span>advice</span><img src="../media/em-tipping.webp" alt="" width="44" height="44" loading="lazy"><span>advise</span><img src="../media/em-fire.webp" alt="" width="44" height="44" loading="lazy"><span>than</span><img src="../media/em-heart.webp" alt="" width="44" height="44" loading="lazy"><span>then</span><img src="../media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"><span>accept</span><img src="../media/em-partyface.webp" alt="" width="44" height="44" loading="lazy"><span>except</span><img src="../media/em-speech.webp" alt="" width="44" height="44" loading="lazy"></div></div></div>
+<div class="bandwrap" aria-hidden="true"><div class="band dark"><div class="trk"><span>affect</span><img src="../media/em-sunglasses.webp" alt="" width="44" height="44"><span>effect</span><img src="../media/em-zap.webp" alt="" width="44" height="44"><span>advice</span><img src="../media/em-tipping.webp" alt="" width="44" height="44"><span>advise</span><img src="../media/em-fire.webp" alt="" width="44" height="44"><span>than</span><img src="../media/em-heart.webp" alt="" width="44" height="44"><span>then</span><img src="../media/em-coffee.webp" alt="" width="44" height="44"><span>accept</span><img src="../media/em-partyface.webp" alt="" width="44" height="44"><span>except</span><img src="../media/em-speech.webp" alt="" width="44" height="44"><span>affect</span><img src="../media/em-sunglasses.webp" alt="" width="44" height="44"><span>effect</span><img src="../media/em-zap.webp" alt="" width="44" height="44"><span>advice</span><img src="../media/em-tipping.webp" alt="" width="44" height="44"><span>advise</span><img src="../media/em-fire.webp" alt="" width="44" height="44"><span>than</span><img src="../media/em-heart.webp" alt="" width="44" height="44"><span>then</span><img src="../media/em-coffee.webp" alt="" width="44" height="44"><span>accept</span><img src="../media/em-partyface.webp" alt="" width="44" height="44"><span>except</span><img src="../media/em-speech.webp" alt="" width="44" height="44"></div></div></div>
 
 <!-- PRACTICE -->
 <section id="practice" data-name="Упражнения">
@@ -888,7 +967,9 @@ function homoInit(){
   function h(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; }
   function ic(n){ return '<svg class="ic"><use href="#i-'+n+'"/></svg>'; }
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
-  function sayBtn(t){ return '<button class="say" type="button" data-say="'+esc(t)+'" aria-label="Озвучить">'+ic('volume-2')+'</button>'; }
+  var EQ = '<i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>';
+  function sayBtn(t){ return '<button class="say" type="button" data-say="'+esc(t)+'" aria-label="Озвучить">'+ic('volume-2')+EQ+'</button>'; }
+  function withEq(b){ if(b && !b.querySelector('.eq')) b.insertAdjacentHTML('beforeend', EQ); }
   function en(t){ return '<span class="de" lang="en">'+t+'</span>'; }
   function whenVisible(el, on, off, th){
     if(!el) return;
@@ -908,11 +989,17 @@ function homoInit(){
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = enVoice ? enVoice.lang : 'en-GB'; u.rate = .92; if(enVoice) u.voice = enVoice;
-      if(btn){ btn.classList.add('on'); u.onend = u.onerror = function(){ btn.classList.remove('on'); }; }
+      if(btn){ withEq(btn); btn.classList.add('on'); u.onend = u.onerror = function(){ btn.classList.remove('on'); }; }
       speechSynthesis.speak(u);
     }catch(e){}
   }
   window.__say = say;
+  $$('.say').forEach(withEq);
+  /* hero twins: the highlight hops between your and you're */
+  (function(){
+    var hr = $('#h1 .hR'); if(!hr || reduce) return; var pt = null;
+    whenVisible(hr, function(){ if(!pt) pt = setInterval(function(){ hr.classList.toggle('flip'); }, 2400); }, function(){ clearInterval(pt); pt = null; });
+  })();
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-say]'); if(!b) return;
     e.stopPropagation();
@@ -1051,7 +1138,7 @@ function homoInit(){
     dl.innerHTML = L.filter(function(x){ return x[0]===k; }).map(function(x){
       return '<div class="ex"><div><span class="de" lang="en">'+x[1]+'</span> <span class="ru">'+x[2]+': '+x[4]+'</span><span class="de" lang="en" style="display:block;font-weight:500;margin-top:4px">'+x[5]+'</span><span class="ru">'+x[6]+'</span></div>'+sayBtn(x[5])+'</div>';
     }).join('');
-    if(G) G.from($$('.ex', dl), {x:-24, duration:.4, ease:'back.out(1.6)', stagger:.05});
+    if(G) G.from($$('.ex', dl), {y:12, opacity:0, filter:'blur(4px)', duration:.45, ease:'power3.out', stagger:.06, clearProps:'filter'});
   }
   CATS.forEach(function(c){ var b = h('button','chip',c[1]); b.type='button'; b.dataset.k = c[0]; b.setAttribute('lang','en'); b.onclick = function(){ showCat(c[0]); }; cats.appendChild(b); });
   showCat('your');
@@ -1296,14 +1383,47 @@ function homoInit(){
 
   /* ---------- reveals and headings ---------- */
   if(G){
-    ScrollTrigger.batch('.rv', {start:'top 90%', once:true, onEnter:function(b){ G.from(b, {y:40, rotation:function(i){ return i%2 ? 1.5 : -1.5; }, duration:.7, ease:'back.out(1.6)', stagger:.08}); }});
+    /* reveal choreography: content rises in small staggered groups; anything already scrolled past shows at once */
+    function revealer(sel, from, to){
+      var els = $$(sel); if(!els.length) return;
+      G.set(els, from);
+      var io = new IntersectionObserver(function(es){
+        var batch = [];
+        es.forEach(function(x){
+          if(x.isIntersecting){ batch.push(x.target); io.unobserve(x.target); }
+          else if(x.boundingClientRect.bottom < 0){ G.set(x.target, to); G.set(x.target, {clearProps:'transform,filter,clipPath'}); io.unobserve(x.target); }
+        });
+        if(batch.length) G.to(batch, Object.assign({stagger:.09, overwrite:true}, to));
+      }, {rootMargin:'0px 0px -8% 0px'});
+      els.forEach(function(el){ io.observe(el); });
+    }
+    revealer('.rv', {opacity:0, y:32}, {opacity:1, y:0, duration:.8, ease:'power3.out'});
+    revealer('.dph', {clipPath:'inset(18% 0% 0% 0% round 26px)', opacity:0, y:24}, {clipPath:'inset(0% 0% 0% 0% round 26px)', opacity:1, y:0, duration:1.1, ease:'expo.out'});
+    $$('.kpis').forEach(function(k){ G.from(k.children, {opacity:0, y:18, duration:.6, ease:'power3.out', stagger:.1, scrollTrigger:{trigger:k, start:'top 90%', once:true}}); });
+    /* keep "30 €" and one-letter words together with their neighbour after splitting */
+    function glue(a, b){
+      if(!a || !b) return;
+      var w = a.parentNode.classList && a.parentNode.classList.contains('wdg') ? a.parentNode : null;
+      if(!w){ if(a.parentNode !== b.parentNode) return; w = document.createElement('span'); w.className = 'wdg'; w.style.whiteSpace = 'nowrap'; a.parentNode.insertBefore(w, a); w.appendChild(a); }
+      while(w.nextSibling && w.nextSibling !== b && w.nextSibling.nodeType === 3){ w.appendChild(w.nextSibling); }
+      if(w.nextSibling === b) w.appendChild(b);
+    }
+    function glueWords(ws){
+      ws.forEach(function(wd, i){
+        var t = wd.textContent.trim();
+        if(/^[€%]$/.test(t)) glue(ws[i-1], wd);
+        else if(/^[A-Za-zА-Яа-яЁё]$/.test(t)) glue(wd, ws[i+1]);
+      });
+    }
     if(window.SplitText){
       $$('h2.mega').forEach(function(hd){
-        var sp = new SplitText(hd, {type:'words', wordsClass:'wd'});
-        G.from(sp.words, {yPercent:55, rotation:5, duration:.7, ease:'back.out(2)', stagger:.05, scrollTrigger:{trigger:hd, start:'top 88%', once:true}});
+        var sp = new SplitText(hd, {type:'words', wordsClass:'wd', wordDelimiter:' '});
+        glueWords(sp.words);
+        G.from(sp.words, {yPercent:45, opacity:0, filter:'blur(6px)', duration:.8, ease:'power3.out', stagger:.06, clearProps:'filter', scrollTrigger:{trigger:hd, start:'top 88%', once:true}});
       });
-      var hs = new SplitText('#h1', {type:'words', wordsClass:'wd'});
-      G.from(hs.words, {yPercent:60, rotation:6, duration:.8, ease:'back.out(2)', stagger:.07, delay:.1});
+      var hs = new SplitText('#h1', {type:'words', wordsClass:'wd', wordDelimiter:' '});
+      glueWords(hs.words);
+      G.from(hs.words, {yPercent:45, opacity:0, filter:'blur(8px)', duration:.9, ease:'power3.out', stagger:.08, delay:.1, clearProps:'filter'});
     }
     addEventListener('load', function(){ ScrollTrigger.refresh(); });
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
